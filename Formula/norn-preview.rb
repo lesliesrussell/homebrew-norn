@@ -1,9 +1,10 @@
 class NornPreview < Formula
   desc "Preview of the Norn compiler with modules and package tooling"
   homepage "https://lesliesrussell.github.io/norn/"
-  url "https://github.com/lesliesrussell/norn/archive/cbd8cfd8586a0074e15c189700fa3b6d5fa39800.tar.gz"
+  url "https://github.com/lesliesrussell/norn/archive/8f4cc1c8461458486f19e0e38c10d643fff9bbbb.tar.gz"
   version "0.3.0.20261230"
-  sha256 "88e4a54d496683cd8f66eda05f6f8d47e7114cfa08755e0449288d586c430ac5"
+  revision 1
+  sha256 "ea1f1d6004ad7bc9c855475fa87d82505599291343e047760b51922cf53aa144"
 
   keg_only "it is a preview with the same commands as stable Norn"
 
@@ -45,15 +46,18 @@ class NornPreview < Formula
     (testpath/"src").mkpath
     (testpath/"src/main.norn").write <<~LISP
       (import greeting:main :as greeting)
-      (prin1 (greeting:answer))
-      (terpri)
+      (let* ((input (try (open "input.txt"))))
+        (match (try (read-line (mut input) 4))
+          ((some (var line)) (prin1 (list (greeting:answer) line)) (terpri))
+          ((none) (error 'missing-line))))
     LISP
 
     assert_equal "(import greeting:main :as main)\n", shell_output("#{bin}/norn add greeting:main")
     assert_path_exists testpath/"norn.lock"
     (testpath/"norn.registry").unlink
     upstream.rename(testpath/"upstream-unavailable")
+    (testpath/"input.txt").write "raw!\n"
     system bin/"nornc", "src/main.norn", "-o", "smoke"
-    assert_equal "42\n", shell_output("./smoke")
+    assert_equal %Q((42 "raw!")\n), shell_output("./smoke")
   end
 end

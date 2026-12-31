@@ -34,6 +34,10 @@ export PATH="$(brew --prefix lesliesrussell/norn/norn-preview)/bin:$PATH"
 norn add --help
 ```
 
-The PATH change selects the preview for the current shell. Use the
-[modules and package guide](https://github.com/lesliesrussell/norn/blob/cbd8cfd8586a0074e15c189700fa3b6d5fa39800/MODULES-DESIGN.md)
+The PATH change selects the preview for the current shell. This snapshot
+includes bounded `read-line` for raw streams, including JSON Lines.
+Use the [modules and package guide](https://github.com/lesliesrussell/norn/blob/master/MODULES-DESIGN.md)
 to create a project and configure its registry.
+
+If you already installed the preview, run `brew update` and then
+`brew upgrade lesliesrussell/norn/norn-preview`.
