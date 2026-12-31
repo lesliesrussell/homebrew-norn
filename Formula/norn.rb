@@ -1,9 +1,9 @@
 class Norn < Formula
   desc "Self-hosting Lisp compiler with modules and package tooling"
   homepage "https://lesliesrussell.github.io/norn/"
-  url "https://github.com/lesliesrussell/norn/archive/0cbeb3de9f74b0bf4638ad4d65dad4db01c1c137.tar.gz"
-  version "0.3.0.20261231"
-  sha256 "13d3de2f17390f9e09be053bc89fc36268d8c888531393eb9e4c0cd0d9e65f4b"
+  url "https://github.com/lesliesrussell/norn/archive/2095e29179bdc2dd0c480c02a3f4884c0719c22e.tar.gz"
+  version "0.3.0.20261231.1"
+  sha256 "b9aac4764b5f1d56c1fbc0c0d22bf05615b20af41cc856bb0d863d9428b247d3"
 
   depends_on "just" => :build
   depends_on :macos
